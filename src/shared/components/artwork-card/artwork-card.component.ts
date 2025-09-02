@@ -8,7 +8,7 @@ import { ArtworkService } from 'src/shared/services/artwork.service';
   templateUrl: './artwork-card.component.html',
   styleUrls: ['./artwork-card.component.scss'],
 })
-export class ArtworkCardComponent implements OnInit, OnDestroy {
+export class ArtworkCardComponent implements OnInit {
   @Input() artwork_id: number;
   artwork: artworkData;
   artwork_image_url: string;
@@ -52,19 +52,15 @@ export class ArtworkCardComponent implements OnInit, OnDestroy {
     this.subscriptions.push(ArtworkSubscription);
   }
 
-  ngOnDestroy(): void {
-    this.subscriptions.forEach((sub) => sub.unsubscribe());
-  }
-
-  handleSaveForLater() {
-    if (this.savedForLater) {
-      this.artworkService.deleteFromSavedForLater(this.artwork_id);
-      this.savedForLater = false;
-      this.saveForLaterIcon = 'bi-heart';
-    } else {
-      this.artworkService.addIntoSavedForLater(this.artwork_id);
-      this.savedForLater = true;
-      this.saveForLaterIcon = 'bi-heart-fill';
-    }
-  }
+  // handleSaveForLater() {
+  //   if (this.savedForLater) {
+  //     this.artworkService.deleteFromSavedForLater(this.artwork_id);
+  //     this.savedForLater = false;
+  //     this.saveForLaterIcon = 'bi-heart';
+  //   } else {
+  //     this.artworkService.addIntoSavedForLater(this.artwork_id);
+  //     this.savedForLater = true;
+  //     this.saveForLaterIcon = 'bi-heart-fill';
+  //   }
+  // }
 }

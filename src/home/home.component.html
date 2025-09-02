@@ -5,12 +5,8 @@
     <div id="action-bar"
         class="d-flex justify-content-center justify-content-lg-start mt-3 flex-row-reverse"
         style="height: 6em;">
-        <form [formGroup]="searchForm">
-            <mat-form-field class="bg-theme input-theme" style="width: 45vw;">
-                <mat-label>Search</mat-label>
-                <input matInput formControlName="searchQuery">
-            </mat-form-field>
-        </form>
+        <label for="searchQuery">Search</label>
+        <input matInput formControlName="searchQuery">
     </div>
 
     <app-loader *ngIf="isLoading"></app-loader>
@@ -18,11 +14,6 @@
     <div *ngIf="!isLoading" class="d-flex flex-wrap justify-content-center gap-4 mb-3">
         <app-artwork-card *ngFor="let id of artworkIDs" [artwork_id]="id"></app-artwork-card>
     </div>
-
-    <mat-paginator class="bg-theme text-orange mt-0 d-flex justify-content-center" [pageSizeOptions]="[12, 24, 48, 96]"
-        [pageSize]="pageEvent.pageSize" (page)="handlePageEvent($event)" [length]="artworkListLength"
-        aria-label="Select page" showFirstLastButtons>
-    </mat-paginator>
 </div>
 
 <app-footer></app-footer>
